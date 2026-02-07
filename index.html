@@ -416,7 +416,8 @@
                         </div>
                         <div class="invoice-meta">
                             <h1 class="invoice-title">INVOICE</h1>
-                            <p style="display:none;"><strong>Invoice #:</strong> <span id="previewInvoiceNumber">INV-2023-001</span></p>
+                            <p style="display:none;"><strong>Invoice #:</strong> <span
+                                    id="previewInvoiceNumber">INV-2023-001</span></p>
                             <p><strong>Date:</strong> <span id="previewInvoiceDate">October 15, 2023</span></p>
                         </div>
                     </div>
@@ -430,9 +431,9 @@
                         <div class="payment-info">
                             <h3>Payment Details:</h3>
 
-                            <p>Payment Type: Bank Transfer</p>
-                            <p>Bank Name: Malayan Banking Berhad</p>
-                            <p>Account: 154110341662</p>
+                            <p>Payment Type : Bank Transfer</p>
+                            <p>Bank Name : Malayan Banking Berhad</p>
+                            <p>Account : 154110341662</p>
                             <!-- <p>Due Date: 30 days from invoice date</p> -->
                         </div>
                     </div>
@@ -445,7 +446,7 @@
                                 <th>Price</th>
                                 <th>Tax</th>
                                 <th>Total</th>
-                                <th></th>
+                                <!-- <th></th> -->
                             </tr>
                         </thead>
                         <tbody id="invoiceItemsBody">
@@ -605,10 +606,10 @@
                     <td>${formatCurrency(item.price)}</td>
                     <td>${item.tax}%</td>
                     <td>${formatCurrency(rowTotal)}</td>
-                    <td>
-                        <i class="fas fa-trash delete-item" data-id="${item.id}"></i>
-                    </td>
-                `;
+                    `;
+                    // <td>
+                    //     <i class="fas fa-trash delete-item" data-id="${item.id}"></i>
+                    // </td>
 
                 invoiceItemsBody.appendChild(row);
             });
@@ -796,16 +797,13 @@
                 callback: function (pdf) {
                     pdf.save('invoice-sale.pdf');
                 },
-                margin: [20, 20, 20, 20], // top, right, bottom, left
+                margin: [10, 10, 10, 10], // top, right, bottom, 
                 autoPaging: 'text', // prevents cutting text across pages
                 x: 0,
                 y: 0,
                 width: 190, // target width in the PDF unit (pt)
-                windowWidth: 675 // width of the window used to render the HTML
+                windowWidth: 800 // width of the window used to render the HTML
             });
-
-
-            // doc.save('invoice.pdf');
 
 
             if (invoiceItems.length === 0) {
@@ -815,8 +813,6 @@
 
             showNotification('PDF download started. In a real application, this would generate a PDF file.', 'success');
 
-            // In a real implementation, you would use a library like jsPDF
-            // For this demo, we'll just simulate the download
             setTimeout(() => {
                 showNotification('PDF downloaded successfully!', 'success');
             }, 1500);
